@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+checkpoints/
+train_log*.txt
+.pytest_cache/
