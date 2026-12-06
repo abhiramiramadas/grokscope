@@ -128,7 +128,7 @@
   <section>
     <div class="sec-head">
       <div class="num">III · The neurons</div>
-      <div><h2>Inside four neurons</h2><p>Each square is one MLP neuron's activation for every input pair: <i>a</i> across, <i>b</i> down, 113 × 113 = 12,769 cells. During memorisation they are speckle. After grokking they become clean diagonal stripes: the neuron responds to <i>a + b</i>, not to <i>a</i> and <i>b</i> separately.</p></div>
+      <div><h2>Inside four neurons</h2><p>Each square is one MLP neuron's activation for every input pair: <i>a</i> across, <i>b</i> down, 113 × 113 = 12,769 cells. During memorisation they are scattered speckle. After grokking they settle into a regular, repeating lattice: the neuron now responds to the waves of <i>a</i> and <i>b</i> combined, which is how it gets at <i>a + b</i>.</p></div>
     </div>
     <div class="neurons" id="neurons"></div>
     <div class="axes">→ a (first number) · ↓ b (second number) · darker = stronger activation</div>
@@ -171,7 +171,7 @@
 <script>
 const $ = (s) => document.querySelector(s);
 const C = { ink: "#1b2236", soft: "#5b6072", rule: "#cfc6b4", accent: "#b8431b", green: "#2f6b4f", gold: "#c08a1e", paper: "#f3eee4" };
-const PHASE = [["memorising", "#5b6072"], ["circuit forming", "#c08a1e"], ["cleaning up", "#2f6b4f"], ["grokked", "#b8431b"]];
+const PHASE = [["memorising", "#5b6072"], ["circuit forming", "#c08a1e"], ["grokked", "#b8431b"]];
 let R, idx = 0, playing = false, sprites = [];
 
 function phaseOf(step) {
@@ -179,7 +179,7 @@ function phaseOf(step) {
   if (step < p.memorised) return 0;
   if (step < p.circuit_forming) return 0;
   if (step < p.grokked) return 1;
-  return step < p.grokked + 1500 ? 2 : 3;
+  return 2;
 }
 
 function lineChart(svg, series, { log = false, yMin, yMax, yFmt }) {
@@ -254,7 +254,7 @@ fetch("data/run.json").then((r) => r.json()).then((d) => {
   const n = R.curves.length, last = R.curves[n - 1].step;
   $("#slider").max = n - 1;
   // phase bands on the track
-  const p = R.phases, seg = [[0, p.circuit_forming, PHASE[0][1]], [p.circuit_forming, p.grokked, PHASE[1][1]], [p.grokked, Math.min(p.grokked + 1500, last), PHASE[2][1]], [Math.min(p.grokked + 1500, last), last, PHASE[3][1]]];
+  const p = R.phases, seg = [[0, p.circuit_forming, PHASE[0][1]], [p.circuit_forming, p.grokked, PHASE[1][1]], [p.grokked, last, PHASE[2][1]]];
   $("#bands").innerHTML = seg.map(([a, b, col]) => `<i style="width:${((b - a) / last) * 100}%;background:${col};opacity:.85"></i>`).join("");
   $("#ticks").innerHTML = [0, p.memorised, p.grokked, last].map((s) => `<span style="left:${(s / last) * 100}%">${s.toLocaleString()}</span>`).join("");
 
@@ -280,7 +280,7 @@ fetch("data/run.json").then((r) => r.json()).then((d) => {
   const ph = [
     ["Memorisation", `steps 0 – ${p.memorised.toLocaleString()}`, "Training accuracy hits 100% almost immediately. Test accuracy stays near chance (under 1 in 100)."],
     ["Circuit formation", `steps ${p.circuit_forming.toLocaleString()} – ${p.grokked.toLocaleString()}`, "Nothing visible changes in accuracy, but the wave circuit grows inside: restricted loss falls, the embedding concentrates on a few frequencies."],
-    ["Grokked", `from step ${p.grokked.toLocaleString()}`, "Test accuracy passes 99%. Weight decay then cleans away the leftover memorisation, and the neurons settle into pure stripes."],
+    ["Grokked", `from step ${p.grokked.toLocaleString()}`, "Test accuracy passes 99%. Weight decay keeps cleaning away the leftover memorisation: excluded loss keeps climbing, the weights keep shrinking, and the neurons settle into a regular lattice."],
   ];
   $("#phases").innerHTML = ph.map(([t, w, d]) => `<div><span class="when">${w}</span><b>${t}</b><p>${d}</p></div>`).join("");
 
