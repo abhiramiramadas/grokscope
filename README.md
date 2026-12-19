@@ -89,3 +89,9 @@ Neel Nanda, Lawrence Chan, Tom Lieberum, Jess Smith, Jacob Steinhardt. *Progress
 Grokking was first described by Power, Burda, Edwards, Babuschkin & Misra, *Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets*, 2022.
 
 MIT License · Abhirami Ramadas
+
+## What I learned
+
+**Something that looks sudden can be slow underneath.** Test accuracy jumped from 26% to 100% in a couple of thousand steps, which looks like a sudden "aha". But measuring the network's internal circuit showed it had been forming gradually for thousands of steps before. Weight decay drove it, slowly pushing out the memorised answers. The headline number hid the process.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/grokscope.html), where I explain the tech behind my projects in plain words.
